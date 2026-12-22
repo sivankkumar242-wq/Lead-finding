@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Lead-finding | Prospect workspace</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033;background:#f6f7fb;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:32px 22px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:30px}.brand{font-size:14px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#5b6477}.brand span{color:#6558d3}.top h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;margin:8px 0}.sub{color:#677187;margin:0;max-width:700px;line-height:1.55}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid #dfe3ec;background:white;color:#24304a;border-radius:10px;padding:10px 14px;font-weight:650}.btn:hover{border-color:#9c94e8}.btn.primary{background:#6558d3;color:white;border-color:#6558d3}.btn.danger{color:#a63838}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}.stat,.panel{background:#fff;border:1px solid #e8eaf1;border-radius:16px;box-shadow:0 3px 14px #25315b08}.stat{padding:17px 19px}.stat label{display:block;color:#737b8e;font-size:13px}.stat strong{font-size:27px;display:block;margin-top:5px}.panel{padding:18px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.toolbar input{flex:1;min-width:180px}.field{border:1px solid #dfe3ec;background:#fff;border-radius:9px;padding:10px 12px;color:#172033}.note{font-size:13px;color:#727b8e;margin:0 0 16px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th{text-align:left;font-size:12px;color:#768095;font-weight:650;text-transform:uppercase;letter-spacing:.06em;padding:12px;border-bottom:1px solid #e9ebf1}td{padding:14px 12px;border-bottom:1px solid #eff0f5;font-size:14px;vertical-align:middle}tr:last-child td{border-bottom:0}.lead-name{font-weight:700}.muted{color:#778094;font-size:12px;margin-top:4px}.badge{display:inline-block;border-radius:99px;background:#f0efff;color:#5e51c8;padding:5px 9px;font-size:12px;font-weight:650}.status{border:1px solid #e2e4ec;border-radius:8px;padding:6px 8px;background:#fff;color:#34405a}.row-actions{display:flex;gap:7px;align-items:center}.small{padding:7px 10px;font-size:13px}.empty{text-align:center;padding:44px 16px;color:#70798d}.empty strong{display:block;color:#25304a;font-size:17px;margin-bottom:6px}.dialog{width:min(600px,calc(100% - 24px));border:0;border-radius:16px;padding:0;box-shadow:0 24px 80px #17203340}.dialog::backdrop{background:#17203370}.dialog-inner{padding:22px}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dialog-head h2{margin:0;font-size:21px}.close{border:0;background:#f0f1f6;border-radius:8px;width:34px;height:34px;font-size:20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-field{display:flex;flex-direction:column;gap:6px}.form-field.full{grid-column:1/-1}.form-field label{font-size:13px;font-weight:650;color:#4d5870}.form-field input,.form-field select,.form-field textarea{width:100%}.form-field textarea{min-height:80px;resize:vertical}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.draft-area{width:100%;min-height:190px;line-height:1.55;resize:vertical}.draft-controls{display:flex;gap:10px;margin-bottom:12px}.draft-controls select{flex:1}.draft-foot{font-size:12px;color:#727b8e;line-height:1.5;margin:12px 0 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172033;color:white;padding:11px 16px;border-radius:9px;display:none;max-width:calc(100% - 32px);z-index:5}.toast.show{display:block}@media(max-width:700px){.shell{padding:22px 14px 40px}.top{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.actions{width:100%}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div>
+        <div class="brand"><span>◆</span> Lead-finding</div>
+        <h1>Your prospect workspace</h1>
+        <p class="sub">Organize potential clients for video editing and graphic design, then prepare outreach drafts for your review. Nothing is sent automatically.</p>
+      </div>
+      <div class="actions">
+        <label class="btn" for="csv-file">Import CSV</label><input id="csv-file" type="file" accept=".csv,text/csv" hidden>
+        <button class="btn" id="export-btn" type="button">Export CSV</button>
+        <button class="btn primary" id="add-btn" type="button">+ Add lead</button>
+      </div>
+    </header>
+    <section class="stats" aria-label="Lead counts">
+      <div class="stat"><label>Total leads</label><strong id="total-count">0</strong></div>
+      <div class="stat"><label>Drafts ready</label><strong id="draft-count">0</strong></div>
+      <div class="stat"><label>Approved by you</label><strong id="approved-count">0</strong></div>
+    </section>
+    <section class="panel">
+      <div class="toolbar">
+        <input id="search" class="field" type="search" placeholder="Search people, businesses, or notes" aria-label="Search leads">
+        <select id="filter" class="field" aria-label="Filter by status">
+          <option value="all">All statuses</option><option>New</option><option>Draft ready</option><option>Approved</option><option>Contacted</option><option>Not a fit</option>
+        </select>
+      </div>
+      <p class="note">Add leads manually or import a CSV. This starter version does not scrape websites or connect to your accounts.</p>
+      <div class="table-wrap" id="lead-table-wrap"></div>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="lead-dialog">
+    <form class="dialog-inner" id="lead-form">
+      <div class="dialog-head"><h2 id="lead-dialog-title">Add a lead</h2><button class="close" type="button" data-close="lead-dialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="lead-id">
+      <div class="form-grid">
+        <div class="form-field"><label for="person">Contact name</label><input class="field" id="person" maxlength="120" placeholder="Name (optional)"></div>
+        <div class="form-field"><label for="business">Business / creator name *</label><input class="field" id="business" required maxlength="160" placeholder="Business or creator"></div>
+        <div class="form-field"><label for="category">Lead type</label><select class="field" id="category"><option>Local business</option><option>Content creator</option><option>Other</option></select></div>
+        <div class="form-field"><label for="service">Service to offer</label><select class="field" id="service"><option>Video editing</option><option>Graphic design</option><option>Video editing and graphic design</option></select></div>
+        <div class="form-field"><label for="email">Email</label><input class="field" id="email" type="email" maxlength="200" placeholder="name@example.com"></div>
+        <div class="form-field"><label for="instagram">Instagram username</label><input class="field" id="instagram" maxlength="100" placeholder="@username"></div>
+        <div class="form-field"><label for="whatsapp">WhatsApp number</label><input class="field" id="whatsapp" type="tel" maxlength="30" placeholder="Country code + number"></div>
+        <div class="form-field"><label for="location">Location</label><input class="field" id="location" maxlength="120" placeholder="City / area"></div>
+        <div class="form-field full"><label for="source">Lead source URL</label><input class="field" id="source" type="url" maxlength="500" placeholder="https://..."></div>
+        <div class="form-field full"><label for="notes">Personalization notes</label><textarea class="field" id="notes" maxlength="1000" placeholder="Specific, public detail to mention; avoid assumptions."></textarea></div>
+      </div>
+      <div class="dialog-actions"><button class="btn" type="button" data-close="lead-dialog">Cancel</button><button class="btn primary" type="submit">Save lead</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="draft-dialog">
+    <div class="dialog-inner">
+      <div class="dialog-head"><h2 id="draft-title">Outreach draft</h2><button class="close" type="button" data-close="draft-dialog" aria-label="Close">×</button></div>
+      <div class="draft-controls"><select class="field" id="draft-channel" aria-label="Choose message channel"></select><button class="btn small" id="regenerate-btn" type="button">Refresh draft</button></div>
+      <textarea class="field draft-area" id="draft-text" aria-label="Edit outreach draft"></textarea>
+      <div class="dialog-actions" id="draft-actions"></div>
+      <p class="draft-foot">Review and personalize before sending. Approval only marks the draft as approved; this app does not send messages. Respect platform rules, consent, and requests not to be contacted.</p>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+    const STORAGE_KEY = "lead-finding-prospects-v1";
+    const VALID_STATUSES = ["New", "Draft ready", "Approved", "Contacted", "Not a fit"];
+    const tableWrap = document.getElementById("lead-table-wrap");
+    let leads = [];
+    let activeDraftId = null;
+    let toastTimer;
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    }
+    function notify(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+    function persist() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(leads)); }
+      catch (error) { notify("Could not save in this browser. Export your leads before closing."); console.error(error); }
+    }
+    function load() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        leads = Array.isArray(saved) ? saved.filter(item => item && typeof item === "object" && item.id && item.business) : [];
+      } catch (error) { leads = []; notify("Saved browser data could not be read; start fresh or restore from CSV."); console.error(error); }
+    }
+    function value(id) { return document.getElementById(id).value.trim(); }
+    function filteredLeads() {
+      const query = value("search").toLowerCase();
+      const status = document.getElementById("filter").value;
+      return leads.filter(lead => {
+        const text = [lead.person, lead.business, lead.category, lead.location, lead.notes, lead.email, lead.instagram].join(" ").toLowerCase();
+        return (!query || text.includes(query)) && (status === "all" || lead.status === status);
+      });
+    }
+    function render() {
+      document.getElementById("total-count").textContent = leads.length;
+      document.getElementById("draft-count").textContent = leads.filter(item => item.draft).length;
+      document.getElementById("approved-count").textContent = leads.filter(item => item.status === "Approved").length;
+      const shown = filteredLeads();
+      if (!shown.length) {
+        tableWrap.innerHTML = '<div class="empty"><strong>' + (leads.length ? "No matching leads" : "Start with your first lead") + '</strong>' + (leads.length ? "Try a different search or status filter." : "Add a prospect or import a CSV to build your pipeline.") + '</div>';
+        return;
+      }
+      const rows = shown.map(lead => {
+        const status = VALID_STATUSES.includes(lead.status) ? lead.status : "New";
+        const contact = [lead.email, lead.instagram ? "@" + lead.instagram.replace(/^@/, "") : "", lead.whatsapp].filter(Boolean).join(" · ");
+        const options = VALID_STATUSES.map(item => '<option' + (item === status ? " selected" : "") + '>' + item + "</option>").join("");
+        return '<tr><td><div class="lead-name">' + escapeHtml(lead.business) + '</div><div class="muted">' + escapeHtml(lead.person || lead.category || "Prospect") + (lead.location ? " · " + escapeHtml(lead.location) : "") + '</div></td><td>' + escapeHtml(lead.service || "Video editing") + '</td><td>' + escapeHtml(contact || "No contact details") + '</td><td><select class="status" data-status="' + escapeHtml(lead.id) + '" aria-label="Status for ' + escapeHtml(lead.business) + '">' + options + '</select></td><td><div class="row-actions"><button class="btn small" data-draft="' + escapeHtml(lead.id) + '">' + (lead.draft ? "Edit draft" : "Draft") + '</button><button class="btn small danger" data-delete="' + escapeHtml(lead.id) + '" aria-label="Delete ' + escapeHtml(lead.business) + '">Delete</button></div></td></tr>';
+      }).join("");
+      tableWrap.innerHTML = '<table><thead><tr><th>Prospect</th><th>Service</th><th>Contact details</th><th>Status</th><th>Actions</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+    function resetLeadForm() {
+      document.getElementById("lead-form").reset();
+      document.getElementById("lead-id").value = "";
+      document.getElementById("lead-dialog-title").textContent = "Add a lead";
+    }
+    document.getElementById("add-btn").addEventListener("click", () => { resetLeadForm(); document.getElementById("lead-dialog").showModal(); });
+    document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => document.getElementById(button.dataset.close).close()));
+    document.getElementById("lead-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const id = value("lead-id");
+      const prior = leads.find(item => item.id === id);
+      const lead = {
+        id: id || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)),
+        person: value("person"), business: value("business"), category: value("category"), service: value("service"),
+        email: value("email"), instagram: value("instagram").replace(/^@/, ""), whatsapp: value("whatsapp"), location: value("location"),
+        source: value("source"), notes: value("notes"), status: prior?.status || "New", draft: prior?.draft || "", channel: prior?.channel || ""
+      };
+      if (prior) leads = leads.map(item => item.id === id ? lead : item); else leads.unshift(lead);
+      persist(); render(); document.getElementById("lead-dialog").close(); notify("Lead saved in this browser.");
+    });
+    function channelsFor(lead) {
+      const channels = [];
+      if (lead.email) channels.push(["Gmail", "email"]);
+      if (lead.instagram) channels.push(["Instagram", "instagram"]);
+      if (lead.whatsapp) channels.push(["WhatsApp", "whatsapp"]);
+      return channels;
+    }
+    function makeDraft(lead) {
+      const name = lead.person || lead.business;
+      const detail = lead.notes ? " I noticed " + lead.notes.replace(/[.!?]+$/, "") + "." : "";
+      const audience = lead.category === "Content creator" ? "creators" : lead.category === "Local business" ? "local businesses" : "businesses and creators";
+      return "Hi " + name + "," + detail + " I help " + audience + " with " + lead.service.toLowerCase() + " so they can present their work more effectively. Would you be open to a brief conversation about whether I could help?\n\nIf this is not relevant, no worries—just let me know and I will not follow up.\n\nThanks!";
+    }
+    function openDraft(id) {
+      const lead = leads.find(item => item.id === id);
+      if (!lead) return;
+      activeDraftId = id;
+      document.getElementById("draft-title").textContent = "Draft for " + lead.business;
+      const channels = channelsFor(lead);
+      const select = document.getElementById("draft-channel");
+      select.innerHTML = channels.length ? channels.map(([label, key]) => '<option value="' + key + '">' + label + "</option>").join("") : '<option value="manual">Manual / no contact yet</option>';
+      if (channels.some(([, key]) => key === lead.channel)) select.value = lead.channel;
+      document.getElementById("draft-text").value = lead.draft || makeDraft(lead);
+      renderDraftActions();
+      document.getElementById("draft-dialog").showModal();
+    }
+    function renderDraftActions() {
+      const lead = leads.find(item => item.id === activeDraftId);
+      if (!lead) return;
+      const container = document.getElementById("draft-actions");
+      const channel = document.getElementById("draft-channel").value;
+      const approved = lead.status === "Approved";
+      let openLink = "";
+      if (approved && channel === "email" && lead.email) {
+        const subject = encodeURIComponent("A quick idea for " + lead.business);
+        openLink = '<a class="btn" href="mailto:' + encodeURIComponent(lead.email) + '?subject=' + subject + '&body=' + encodeURIComponent(value("draft-text")) + '">Open Gmail</a>';
+      } else if (approved && channel === "whatsapp" && lead.whatsapp) {
+        const phone = lead.whatsapp.replace(/[^\d]/g, "");
+        openLink = '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + encodeURIComponent(phone) + '?text=' + encodeURIComponent(value("draft-text")) + '">Open WhatsApp</a>';
+      } else if (approved && channel === "instagram" && lead.instagram) {
+        const handle = lead.instagram.replace(/^@/, "");
+        openLink = '<a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/' + encodeURIComponent(handle) + '/">Open Instagram</a>';
+      }
+      container.innerHTML = '<button class="btn" id="copy-btn" type="button">Copy draft</button>' + openLink + '<button class="btn primary" id="approve-btn" type="button">' + (approved ? "Approved" : "Approve draft") + '</button>';
+      document.getElementById("copy-btn").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(value("draft-text")); notify("Draft copied."); }
+        catch (error) { document.getElementById("draft-text").focus(); document.getElementById("draft-text").select(); notify("Select and copy the draft manually."); }
+      });
+      document.getElementById("approve-btn").addEventListener("click", () => {
+        saveDraft(true);
+        notify("Draft approved. Choose Open Gmail/WhatsApp, or copy it for Instagram.");
+        renderDraftActions(); render();
+      });
+    }
+    function saveDraft(approve) {
+      const channel = document.getElementById("draft-channel").value;
+      leads = leads.map(lead => lead.id === activeDraftId ? {...lead, draft: value("draft-text"), channel, status: approve ? "Approved" : (lead.status === "New" ? "Draft ready" : lead.status)} : lead);
+      persist(); render();
+    }
+    document.getElementById("draft-channel").addEventListener("change", renderDraftActions);
+    document.getElementById("draft-text").addEventListener("input", () => { if (activeDraftId) saveDraft(false); });
+    document.getElementById("regenerate-btn").addEventListener("click", () => {
+      const lead = leads.find(item => item.id === activeDraftId);
+      if (lead) { document.getElementById("draft-text").value = makeDraft(lead); saveDraft(false); renderDraftActions(); }
+    });
+    tableWrap.addEventListener("click", event => {
+      const draftButton = event.target.closest("[data-draft]");
+      const deleteButton = event.target.closest("[data-delete]");
+      if (draftButton) openDraft(draftButton.dataset.draft);
+      if (deleteButton && confirm("Delete this lead and its saved draft?")) {
+        leads = leads.filter(item => item.id !== deleteButton.dataset.delete); persist(); render(); notify("Lead deleted.");
+      }
+    });
+    tableWrap.addEventListener("change", event => {
+      if (!event.target.matches("[data-status]")) return;
+      leads = leads.map(lead => lead.id === event.target.dataset.status ? {...lead, status: event.target.value} : lead);
+      persist(); render();
+    });
+    document.getElementById("search").addEventListener("input", render);
+    document.getElementById("filter").addEventListener("change", render);
+    function csvCell(value) { return '"' + String(value ?? "").replace(/"/g, '""') + '"'; }
+    document.getElementById("export-btn").addEventListener("click", () => {
+      const keys = ["person","business","category","service","email","instagram","whatsapp","location","source","notes","status","draft","channel"];
+      const csv = [keys.join(","), ...leads.map(lead => keys.map(key => csvCell(lead[key])).join(","))].join("\r\n");
+      const link = document.createElement("a"); link.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"})); link.download = "leads.csv"; link.click(); URL.revokeObjectURL(link.href);
+    });
+    function parseCsv(text) {
+      const rows = []; let row = []; let cell = ""; let quoted = false;
+      for (let i=0; i<text.length; i++) {
+        const ch = text[i];
+        if (quoted && ch === '"' && text[i+1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') quoted = !quoted;
+        else if (ch === "," && !quoted) { row.push(cell); cell = ""; }
+        else if ((ch === "\n" || ch === "\r") && !quoted) { if (ch === "\r" && text[i+1] === "\n") i++; row.push(cell); if (row.some(item => item.trim())) rows.push(row); row = []; cell = ""; }
+        else cell += ch;
+      }
+      row.push(cell); if (row.some(item => item.trim())) rows.push(row);
+      return rows;
+    }
+    document.getElementById("csv-file").addEventListener("change", async event => {
+      const file = event.target.files?.[0]; if (!file) return;
+      try {
+        const rows = parseCsv(await file.text());
+        if (rows.length < 2) throw new Error("CSV must include a header row and at least one lead.");
+        const headers = rows.shift().map(item => item.trim().toLowerCase().replace(/[\s-]+/g, "_"));
+        const allowed = new Set(["person","business","category","service","email","instagram","whatsapp","location","source","notes","status","draft","channel"]);
+        if (!headers.includes("business")) throw new Error("CSV needs a business column. Optional columns: " + [...allowed].join(", "));
+        const imported = rows.map(row => {
+          const item = {}; headers.forEach((key, index) => { if (allowed.has(key)) item[key] = (row[index] || "").trim(); });
+          return item.business ? {id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()), category:item.category || "Other", service:item.service || "Video editing", status:VALID_STATUSES.includes(item.status) ? item.status : "New", ...item} : null;
+        }).filter(Boolean);
+        leads = [...imported, ...leads]; persist(); render(); notify("Imported " + imported.length + " lead(s).");
+      } catch (error) { notify(error.message || "Could not import that CSV."); }
+      event.target.value = "";
+    });
+    load(); render();
+  </script>
+</body>
+</html>
